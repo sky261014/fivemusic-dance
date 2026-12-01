@@ -12,7 +12,7 @@
 <!--SITE-VERIFY-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>[hidden]{display:none!important} html,body{margin:0} img{max-width:100%}
-/* ===== 흑백 통일 (11/29 시안) ===== */
+
 #home .hv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #home .hv.on img.hz { animation: kb 3s ease-out both; }
 @keyframes kb { from { transform: scale(1); } to { transform: scale(1.08); } }
@@ -41,7 +41,7 @@ img.keepbw, html.color img.keepbw { filter: var(--bw) !important; }
 .bwbar button { all: unset; cursor: pointer; padding: 10px 14px; }
 .bwbar button[aria-pressed="true"] { background: var(--black); color: var(--white); }
 .bwnote { background: var(--black); color: var(--white); font-size: 13px; padding: 8px 16px; text-align: center; }
-/* ===== 로고 (11/30 원장님 원본) ===== */
+
 .g-logo img{display:block;height:36px;width:auto}
 #home .motto .motto-logo{width:84px;height:auto;display:block}
 #home .hero-logo{display:none}
@@ -52,7 +52,7 @@ img.keepbw, html.color img.keepbw { filter: var(--bw) !important; }
 @media (max-width:899px){#home .motto{gap:8px;padding-top:22px}#home .motto p{font-size:clamp(22px,6.6vw,30px)}#home .motto .m-phil{font-size:13.5px}#home .motto .motto-logo{display:none}}
 #hL2{white-space:pre-line}
 
-/* 합격 줄: 숫자 크게 (11/30 sky) */
+
 #home .list li:not(.cap), #sub .list li { grid-template-columns: 64px minmax(0,1fr) auto; align-items: baseline; }
 .list li b.n { font-size: clamp(26px, 3.2vw, 34px); font-weight: 900; line-height: 1; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) { #home .big.aud, #sub .big.aud { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; } }
@@ -105,7 +105,7 @@ html body .facts li b { font-weight: 900; font-size: 20px; letter-spacing: -.02e
 #home .faq-head h3 { margin: 0 0 6px; font-size: clamp(22px, 2.6vw, 28px); font-weight: 900; letter-spacing: -.03em; }
 #home .faq-head p { margin: 0; font-size: 15px; color: var(--k60); word-break: keep-all; }
 #home .faq-head + .faq { margin-top: 8px; }
-/* ---- 합격 실적 탭 (12/1) ---- */
+
 #home section.rz { border-top: 1px solid var(--k15); padding-top: clamp(48px, 7vw, 88px); background: var(--white); }
 #home .rz-top { margin-bottom: 18px; }
 #home .rz-k { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--k60); }
@@ -152,7 +152,7 @@ html body .facts li b { font-weight: 900; font-size: 20px; letter-spacing: -.02e
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&display=swap"></noscript>
 <style>
-/* Layout: 흰 바탕+검정 단일 테마(원장님 결정). 공통 틀(시안 도구 줄 → 메뉴 헤더 → 페이지 → 푸터 → 하단 상담 버튼) 안에서 메인(#home)과 하위 4페이지(#sub)를 메뉴로 오감. 메인·하위 스타일은 각자 범위 안에만 적용 */
+
 :root {
   --white: #ffffff;
   --black: #0b0b0b;
@@ -942,7 +942,7 @@ function apply(key) {
   document.getElementById("hL1").textContent = _v.l1;
   document.getElementById("hL2").textContent = _v.l2;
   ["C", "D", "E"].forEach(k => { const c = document.getElementById("ab" + k); if (c) c.hidden = !_V[k][key]; });
-  // 아래쪽 상담 버튼·카톡·실적 첫 칸·추천 반을 지금 보이는 헤드라인에 맞춤 (12/1 sky)
+  
   curCta = _v === a ? (a.aMode ? a.aMode.cta : a.cta) : (_v.cta || a.cta);
   const isAud = key !== "base" && /오디션/.test(curCta), isUni = key !== "base" && /대학/.test(curCta), isEnt = key !== "base" && /입시|편입/.test(curCta);
   const _m = (isAud || isEnt) ? { rz: isAud ? "auditions" : isUni ? "university" : "admissions", kakao: isAud ? "카톡으로 오디션반 문의" : "카톡으로 입시 일정 문의", kb: isAud ? "high" : "middle" } : null;
@@ -1051,19 +1051,19 @@ const ALT = {
   middle: { l1: "중학생인데, 예고 입시 지금 준비해도 될까요?", l2: "네, 지금 시작해도 돼요. 11년 연속 예고 합격.\n✓ 2027 경북예고 10명 합격 (댄스 5 · 보컬 5)\n✓ 2026 한림예고 5명 합격 (댄스 4 · 보컬 1)\n   그중 4명은 경북예고 동시합격\n✓ 2026 경북예고 16명 합격 (댄스 13 · 보컬 3)\n✓ 2025 예고 20명 합격 (한림 1 · 경북 18 · 김천 1)" },
   high:   { l1: "고등학생, 아이돌 오디션 지금 뭐부터 준비해야 하나요?", l2: "내 강점 찾기, 지원 영상, 내방·연합 오디션. 세 단계로 함께 준비해요." }
 };
-// C안: 초등 광고만 (11/30 sky) — 보컬 좋아하는 아이 학부모용
+
 const ALT_C = {
   kids: { l1: "노래를 좋아하는 우리 아이, 제대로 배워 볼 수 있을까요?", l2: "1:1 개인레슨으로 호흡하는 법, 소리 내는 법, 음 맞추기부터 배워요." },
   middle: { l1: "서공예, 한림예고, 경북예고 중 어디를 준비해야 하나요?", l2: "학교마다 시험 방식이 달라요. 상담에서 학생에게 맞는 학교를 함께 골라 드려요." },
   high: { l1: "실용음악 보컬, 입시 준비 어떻게 해야 하나요?", l2: "지원할 대학에 맞춰 노래 고르기부터 실기 시험까지 함께 준비해요.", cta: "대학 입시 상담" }
 };
-// D안: 중등 = 예고 입시 질문 (12/1 sky: 원래 A안과 D안 맞바꿈). 고등 = 실용무용
+
 const ALT_D = {
   kids: { l1: "초등학생, 아이돌 준비할 수 있나요?", l2: "네. 최근에는 초등 5~6학년 오디션 합격자도 많이 나오고 있어요. 기본기부터 지원 영상까지 아이 눈높이에 맞춰 차근차근 준비해요.", cta: "오디션 준비 상담" },
   middle: { l1: "예고 실기, 지금 시작하면 몇 달이면 될까요?", l2: "학생마다 달라요. 상담에서 지금 실력과 남은 기간에 맞춘 계획을 알려 드려요.", cta: "예고 입시 상담" },
   high: { l1: "실용무용 스트릿댄스, 입시 준비 어떻게 해야 하나요?", l2: "지원할 대학에 맞춰 기본기, 작품, 실기 시험까지 함께 준비해요.", cta: "대학 입시 상담" }
 };
-// E안: 고등 광고만 (11/30 sky) — 예고 편입
+
 const ALT_E = {
   high: { l1: "고등학생, 예고 편입 준비는 어떻게 하나요?", l2: "서공예 · 한림예고 · 경북예고 편입 합격생이 나왔어요. 학교별 편입 시험에 맞춰 준비해요.", cta: "예고 편입 상담" }
 };
