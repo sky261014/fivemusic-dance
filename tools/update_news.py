@@ -5,6 +5,8 @@ import re, sys, html, urllib.request, email.utils, xml.etree.ElementTree as ET
 
 BLOG = 'five7963'
 PINNED = ['224493731433', '224493356317']      # 고정 추천 글 번호들 (위에서부터 순서대로)
+# 12/1 sky: 매달 새 '수업곡 안내' 글이 올라오면 첫 번째 고정 칸을 그 글로 자동 교체 (제목에 이 말이 있는 가장 최신 글)
+AUTO_FIRST = '수업곡'
 COUNT = 2                        # 고정 글 아래 최신 글 개수
 INDEX = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
 
@@ -37,13 +39,15 @@ def main():
     if not m:
         print('소식 자리 없음'); return
     pins = []
+    auto = next((p for p in ps if AUTO_FIRST and AUTO_FIRST in p['title']), None)  # RSS는 최신 글부터
+    if auto: PINNED[0] = auto['no']
     for no in PINNED:
         pin = next((p for p in ps if p['no'] == no), None)
         if not pin:  # RSS에 없으면 지금 홈페이지에 있던 그 글 줄을 그대로 씀
             old = re.search(r'<li><a href="https://blog\.naver\.com/%s/%s".*?<em>(.*?)</em><strong>(.*?)</strong>' % (BLOG, no), m.group(2), re.S)
             if old: pin = {'no': no, 'date': old.group(1), 'title': html.unescape(old.group(2))}
         if pin: pins.append(pin)
-    rows = [li(p) for p in pins] + [li(p) for p in ps if p['no'] not in PINNED][:COUNT]
+    rows = [li(p) for p in pins] + [li(p) for p in ps if p['no'] not in PINNED and not (AUTO_FIRST and AUTO_FIRST in p['title'])][:COUNT]  # 지난달 수업곡 글은 빼기
     new = '<!--NEWS-->' + m.group(1) + '\n' + ''.join(rows) + '      ' + m.group(3) + '<!--/NEWS-->'
     if new == m.group(0):
         print('바뀐 글 없음'); return
