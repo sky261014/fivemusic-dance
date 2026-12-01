@@ -1,0 +1,20 @@
+name: 속도 측정 (PageSpeed와 같은 Lighthouse)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "잴 주소"
+        default: "https://sky261014.github.io/fivemusic-dance/"
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i -g lighthouse@12.2.1
+      - name: 휴대폰 기준 3번 측정
+        run: |
+          for i in 1 2 3; do
+            lighthouse "${{ inputs.url }}" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh$i.json --form-factor=mobile || true
+            node -e "const r=require('./lh$i.json');const a=r.audits;console.log('RESULT score='+Math.round(r.categories.performance.score*100),'FCP='+a['first-contentful-paint'].displayValue,'LCP='+a['largest-contentful-paint'].displayValue,'TBT='+a['total-blocking-time'].displayValue,'CLS='+a['cumulative-layout-shift'].displayValue,'SI='+a['speed-index'].displayValue)"
+          done
