@@ -4,10 +4,10 @@
 import re, sys, html, urllib.request, email.utils, xml.etree.ElementTree as ET
 
 BLOG = 'five7963'
-PINNED = ['224493731433', '224493356317']      # 고정 추천 글 번호들 (위에서부터 순서대로)
+PINNED = ['224493731433', '224493356317', '224466115408']      # 고정 추천 글 번호들 (위에서부터 순서대로)
 # 12/1 sky: 매달 새 '수업곡 안내' 글이 올라오면 첫 번째 고정 칸을 그 글로 자동 교체 (제목에 이 말이 있는 가장 최신 글)
 AUTO_FIRST = '수업곡'
-COUNT = 2                        # 고정 글 아래 최신 글 개수
+COUNT = 1                        # 고정 글 아래 최신 글 개수
 INDEX = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
 
 def get(url):
