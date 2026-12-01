@@ -1127,7 +1127,6 @@ document.querySelectorAll('#sub a[href^="#cta-"]').forEach(a => a.setAttribute("
 function setDock() {
   const t = curPage === "home" ? curCta : (curPage === "entrance" ? "예고·예대 상담" : SUB_CTA[curPage]);
   document.getElementById("dockMain").textContent = t;
-  document.getElementById("dockKakao").setAttribute("href", curPage === "home" ? "#visit" : "#cta");
 }
 function showPage(p) {
   curPage = p;
