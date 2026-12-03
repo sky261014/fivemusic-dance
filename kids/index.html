@@ -990,7 +990,7 @@ function startLoop(key) {
   mode = key; cancelAnimationFrame(raf); clearTimeout(mt); cur = -1;
   bars.forEach(b => b.style.width = "0");
   vids.forEach((v, k) => v.classList.toggle("on", k === 0));
-  if (reduce) { motto.classList.toggle("on", key === "base"); return; }
+  if (reduce) { motto.classList.toggle("on", key === "base"); if (key === "base") mt = setTimeout(() => motto.classList.remove("on"), 3000); return; }
   if (key === "base") {
     motto.classList.add("on");
     mt = setTimeout(() => { motto.classList.remove("on"); t0 = performance.now(); tick(); }, 3000);
@@ -1196,7 +1196,7 @@ function f(d){[].forEach.call(bs,function(b){b.classList.toggle("on",b.dataset.d
 w.querySelector(".tt-empty").hidden=!(d&&!any)}
 [].forEach.call(bs,function(b){b.addEventListener("click",function(){f(b.dataset.day)})})})();
 /* TT JS END */</script>
-<script>(function(){[].forEach.call(document.querySelectorAll(".yt .yt-play"),function(b){b.addEventListener("click",function(){var f=b.parentNode,v=f.dataset.yt,i=document.createElement("iframe");i.src="https://www.youtube-nocookie.com/embed/"+v+"?autoplay=1&rel=0&playsinline=1";i.title="오디션반 영상";i.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";i.allowFullscreen=true;b.replaceWith(i)})})})();</script><script>(function(){var s=[].slice.call(document.querySelectorAll(".sl img"));if(!s.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var i=0;setTimeout(function(){setInterval(function(){s[i].classList.remove("on");i=(i+1)%s.length;s[i].classList.add("on")},700)},3000)})();</script><script>(function(){var B=document.body.dataset.base||"/",P={home:B,kids:B+"kids/",entrance:B+"entrance/",audition:B+"audition/",location:B+"location/"};
+<script>(function(){[].forEach.call(document.querySelectorAll(".yt .yt-play"),function(b){b.addEventListener("click",function(){var f=b.parentNode,v=f.dataset.yt,i=document.createElement("iframe");i.src="https://www.youtube-nocookie.com/embed/"+v+"?autoplay=1&rel=0&playsinline=1";i.title="오디션반 영상";i.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";i.allowFullscreen=true;b.replaceWith(i)})})})();</script><script>(function(){var s=[].slice.call(document.querySelectorAll(".sl img"));if(!s.length)return;var i=0;setTimeout(function(){setInterval(function(){s[i].classList.remove("on");i=(i+1)%s.length;s[i].classList.add("on")},700)},3000)})();</script><script>(function(){var B=document.body.dataset.base||"/",P={home:B,kids:B+"kids/",entrance:B+"entrance/",audition:B+"audition/",location:B+"location/"};
 function fix(){[].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){var id=a.getAttribute("href").slice(1);if(!id)return;if(P[id]){a.href=P[id];return}if(/^cta-/.test(id)&&document.getElementById("cta")){a.setAttribute("href","#cta");return}if(!document.getElementById(id))a.href=B+"#"+id})}
 fix();setTimeout(fix,0);
 var hs=[].slice.call(document.querySelectorAll(".sl img[data-src]"));function more(){hs.forEach(function(i){if(i.dataset.srcset)i.srcset=i.dataset.srcset;i.src=i.dataset.src})}
